@@ -7,3 +7,4 @@ build/
 *.key
 *.pem
 .pytest_cache/
+examples/demo_cassette.json
