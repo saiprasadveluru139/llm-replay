@@ -4,6 +4,19 @@ All notable changes to llm-replay are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project uses
 semantic versioning.
 
+## [0.4.1] - 2026-12-11
+
+Patch release: a CI-only test fix, no behaviour change.
+
+### Fixed
+
+- The TypeScript cross-language test loaded the Python demo cassette
+  from `examples/`, which is a generated, gitignored file — so the
+  test passed locally but failed in a clean CI checkout. It now loads
+  a committed copy of that Python-written cassette
+  (`typescript/tests/python_written_cassette.json`). Verified from a
+  clean clone: TypeScript 11/11 and Python 42/42.
+
 ## [0.4.0] - 2026-12-11
 
 TypeScript port: the same cassette format, a second language.

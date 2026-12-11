@@ -18,7 +18,7 @@ from .http_transport import (
 from .recording import CassetteRecorder, CassetteReplayer, NoMatchingInteractionError
 from .scrubbing import scrub_value
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 __all__ = [
     "Cassette",
