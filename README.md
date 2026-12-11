@@ -118,6 +118,30 @@ then replays from the cassette alone):
 python examples/record_and_replay_http_demo.py
 ```
 
+## Use it from pytest
+
+Installing the package registers a pytest plugin automatically — no
+`conftest.py` wiring. Two fixtures cover the two replay levels:
+
+```python
+def test_chat_answer(llm_replay_cassette):
+    replayer = llm_replay_cassette("tests/cassettes/chat.json")
+    response = replayer.send({"model": "example-model", "messages": [...]})
+    assert response["choices"][0]["message"]["content"] == "Paris"
+
+
+def test_chat_answer_over_http(llm_replay_http_transport):
+    transport = llm_replay_http_transport("tests/cassettes/chat_http.json")
+    response = transport.send_http_request(request)  # never touches the network
+    assert response.status_code == 200
+```
+
+A cassette that cannot be loaded fails the test with a clear message
+naming the file, instead of a raw file error from inside the fixture.
+The same loaders work outside pytest, from
+`llm_replay.pytest_plugin`: `load_cassette_replayer(path)` and
+`load_replaying_http_transport(path)`.
+
 ## Commands
 
 - `llm-replay scrub <input> <output> [--redact <field-name> ...]` — write a
@@ -137,8 +161,8 @@ version fails with a clear error rather than guessing.
 
 - HTTP interception wraps transports with a `send_http_request` method;
   the bundled transport uses the standard library's `urllib`. Adapters
-  for third-party HTTP clients and a pytest fixture are planned next
-  increments.
+  for third-party HTTP clients are planned next increments; the
+  TypeScript port follows the same cassette format.
 - Scrubbing is name- and pattern-based. A secret stored under an innocent
   field name with no recognisable shape will not be caught — review
   cassettes before committing them, as you would any test fixture.

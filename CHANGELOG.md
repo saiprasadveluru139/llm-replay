@@ -4,6 +4,29 @@ All notable changes to llm-replay are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project uses
 semantic versioning.
 
+## [0.3.0] - 2026-12-10
+
+Pytest integration: replay a cassette from a fixture, with no wiring.
+
+### Added
+
+- A pytest plugin registered through the `pytest11` entry point, so
+  installing the package is all the setup there is — no `conftest.py`
+  registration and no `-p` flag.
+- `llm_replay_cassette` fixture: call it with a cassette path and get a
+  `CassetteReplayer` (`send` and `replay_streamed_response` included);
+  `additional_sensitive_field_names` is passed through so incoming
+  requests are scrubbed exactly as they were at recording time.
+- `llm_replay_http_transport` fixture: call it with a cassette path and
+  get a `ReplayingHttpTransport` for HTTP-level replay.
+- Plain loaders for non-fixture code, in `llm_replay.pytest_plugin`:
+  `load_cassette_replayer` and `load_replaying_http_transport`. They are
+  deliberately not exported from the package root, so importing
+  `llm_replay` as a library never requires pytest to be installed.
+- A cassette that cannot be loaded fails the test with a clear message
+  naming the file. Verified by subprocess tests that run pytest in a
+  clean directory and rely only on entry-point autoload.
+
 ## [0.2.0] - 2026-12-10
 
 HTTP transport interception: record and replay real HTTP exchanges.
