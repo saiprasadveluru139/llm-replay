@@ -1,0 +1,54 @@
+{
+  "cassette_format_version": 1,
+  "interactions": [
+    {
+      "request": {
+        "api_key": "[REDACTED]",
+        "messages": [
+          {
+            "content": "What is the capital of France?",
+            "role": "user"
+          }
+        ],
+        "model": "example-model"
+      },
+      "response": {
+        "choices": [
+          {
+            "message": {
+              "content": "Paris",
+              "role": "assistant"
+            }
+          }
+        ],
+        "id": "response-demo-1",
+        "model": "example-model"
+      }
+    },
+    {
+      "request": {
+        "messages": [
+          {
+            "content": "Spell Paris.",
+            "role": "user"
+          }
+        ],
+        "model": "example-model",
+        "stream": true
+      },
+      "response": {
+        "streamed_chunks": [
+          {
+            "delta": "P"
+          },
+          {
+            "delta": "a"
+          },
+          {
+            "delta": "ris"
+          }
+        ]
+      }
+    }
+  ]
+}

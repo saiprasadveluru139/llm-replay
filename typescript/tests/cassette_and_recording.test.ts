@@ -75,13 +75,15 @@ describe("cassette and recording", () => {
   test("replays the Python package's bundled demo cassette unchanged", () => {
     // Cross-language proof: this file was written by the Python package's
     // demo, in cassette format version 1, and must replay as-is.
+    // The fixture is a copy of the Python package's demo cassette,
+    // committed under typescript/tests/ because the original under
+    // examples/ is a generated file that is not in version control.
     const pythonDemoCassettePath = join(
       __dirname,
       "..",
       "..",
-      "..",
-      "examples",
-      "demo_cassette.json",
+      "tests",
+      "python_written_cassette.json",
     );
     const replayer = new CassetteReplayer(Cassette.loadFromFile(pythonDemoCassettePath));
     const response = replayer.send({
