@@ -161,6 +161,14 @@ yet; build it from the `typescript/` folder (`npm install`, then
 - `llm-replay inspect <cassette>` — print the interaction count, how many
   are streamed, and which models appear.
 
+## Stability (1.0)
+
+Version 1.0 declares the stable surface: cassette format version 1,
+the Python recorder/replayer, scrubber and HTTP transports, the
+`scrub`/`inspect` commands, the two pytest fixtures, and the
+TypeScript core in `typescript/`. An incompatible cassette format
+would be a new format version, not a silent change to version 1.
+
 ## The cassette format
 
 A cassette is plain JSON, format version 1: an `interactions` list of

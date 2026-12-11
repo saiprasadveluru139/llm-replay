@@ -4,6 +4,38 @@ All notable changes to llm-replay are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project uses
 semantic versioning.
 
+## [1.0.0] - 2026-12-11
+
+First stable release. No behaviour change from 0.4.1 — this release
+declares the 1.x surface stable:
+
+### Stable surface
+
+- **Cassette format version 1** — the JSON shape (`interactions` of
+  request/response pairs, streamed responses as ordered chunk lists,
+  HTTP exchanges as envelopes) will not change incompatibly in 1.x;
+  a future incompatible format will be a new format version, and
+  loading an unknown version keeps failing with a clear error.
+- **Python API** — `Cassette`, `CassetteRecorder`, `CassetteReplayer`,
+  the scrubber, the HTTP transports (`RecordingHttpTransport`,
+  `ReplayingHttpTransport`, `UrllibHttpTransport`), and the
+  `llm-replay scrub` / `llm-replay inspect` commands.
+- **Pytest fixtures** — `llm_replay_cassette` and
+  `llm_replay_http_transport`, registered through the `pytest11`
+  entry point.
+- **TypeScript core** — the `typescript/` port's scrubber, semantic
+  matching, cassette reader/writer, and `CassetteRecorder` /
+  `CassetteReplayer`, sharing cassette format version 1 with Python
+  (cross-language replay is covered by tests in both directions).
+
+### Known limitations (unchanged from 0.4.x)
+
+- The TypeScript port covers the dictionary-level core only: no HTTP
+  transport interception or Vitest/Jest helpers yet.
+- Neither registry publication is complete: the Python package's PyPI
+  publish is still blocked on the pending trusted publisher, and the
+  TypeScript package is not on npm yet.
+
 ## [0.4.1] - 2026-12-11
 
 Patch release: a CI-only test fix, no behaviour change.
