@@ -79,3 +79,15 @@ def test_replaying_a_stream_from_a_non_streamed_interaction_raises():
     CassetteRecorder(fake_provider_send, cassette).send(sample_request())
     with pytest.raises(NoMatchingInteractionError, match="not a streamed response"):
         list(CassetteReplayer(cassette).replay_streamed_response(sample_request()))
+
+
+def test_replayer_matches_a_request_that_carried_a_secret_when_it_was_recorded():
+    cassette = Cassette()
+    request_with_secret = sample_request()
+    request_with_secret["api_key"] = "sk-ant-abcdefghijklmnopqrstuvwxyz"
+    CassetteRecorder(fake_provider_send, cassette).send(request_with_secret)
+
+    # The same request, still carrying its (different-looking) live secret,
+    # must match the scrubbed recording of itself.
+    response = CassetteReplayer(cassette).send(request_with_secret)
+    assert response["choices"][0]["message"]["content"] == "Paris"

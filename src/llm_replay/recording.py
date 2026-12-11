@@ -74,12 +74,18 @@ class CassetteRecorder:
 class CassetteReplayer:
     """Answer requests from a cassette instead of calling a provider."""
 
-    def __init__(self, cassette: Cassette) -> None:
+    def __init__(self, cassette: Cassette, additional_sensitive_field_names: Any = ()) -> None:
         self._cassette = cassette
+        self._additional_sensitive_field_names = tuple(additional_sensitive_field_names)
 
     def _find_matching_interaction(self, request: dict) -> RecordedInteraction:
+        # Recorded requests were scrubbed before they were stored, so the
+        # incoming request is scrubbed the same way before matching —
+        # otherwise a request that carried a secret could never match the
+        # scrubbed recording of itself.
+        scrubbed_request = scrub_value(request, self._additional_sensitive_field_names)
         for interaction in self._cassette.interactions:
-            if requests_match(interaction.request, request):
+            if requests_match(interaction.request, scrubbed_request):
                 return interaction
         raise NoMatchingInteractionError(
             "No recorded interaction in the cassette matches this request. "
