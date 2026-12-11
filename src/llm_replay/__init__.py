@@ -7,4 +7,18 @@ semantically: volatile fields (response ids, timestamps, token-usage noise)
 are ignored, so a replay matches the request a test actually makes today.
 """
 
+from .cassette import Cassette, RecordedInteraction
+from .recording import CassetteRecorder, CassetteReplayer, NoMatchingInteractionError
+from .scrubbing import scrub_value
+
 __version__ = "0.1.0"
+
+__all__ = [
+    "Cassette",
+    "RecordedInteraction",
+    "CassetteRecorder",
+    "CassetteReplayer",
+    "NoMatchingInteractionError",
+    "scrub_value",
+    "__version__",
+]
