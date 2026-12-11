@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-replay"
-version = "0.1.0"
+version = "0.2.0"
 description = "Record LLM API calls once into secret-scrubbed cassettes and replay them deterministically in CI — no key, no cost, no flake."
 readme = "README.md"
 requires-python = ">=3.11"

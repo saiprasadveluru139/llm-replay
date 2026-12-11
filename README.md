@@ -70,6 +70,54 @@ Run the bundled demo (a local fake provider — no key, no network):
 python examples/record_and_replay_demo.py
 ```
 
+## Record and replay at the HTTP layer
+
+If your client talks to the provider over HTTP, record at the transport
+layer instead — no hand-written send callable. A *transport* is any object
+with a `send_http_request(request)` method; wrap a live one to record, and
+swap in the replaying one in tests:
+
+```python
+from llm_replay.cassette import Cassette
+from llm_replay.http_transport import (
+    HttpTransportRequest,
+    RecordingHttpTransport,
+    ReplayingHttpTransport,
+    UrllibHttpTransport,
+)
+
+cassette = Cassette()
+recording_transport = RecordingHttpTransport(UrllibHttpTransport(), cassette)
+response = recording_transport.send_http_request(HttpTransportRequest(
+    method="POST",
+    url="https://provider.example/v1/chat/completions",
+    headers={"Authorization": "Bearer ..."},  # scrubbed before disk
+    body={"model": "example-model", "messages": [...]},
+))
+cassette.save_to_file("tests/cassettes/chat_http.json")
+
+# In CI: no network at all.
+replaying_transport = ReplayingHttpTransport(
+    Cassette.load_from_file("tests/cassettes/chat_http.json")
+)
+response = replaying_transport.send_http_request(same_request)
+```
+
+`UrllibHttpTransport` is a real transport built on the standard library,
+so this works with nothing extra installed; a `text/event-stream`
+response is stored as its parsed chunks and replayed as chunks. Wrapping
+a different HTTP client is one small class with the same method. HTTP
+exchanges live in the same cassette format: the request is stored as an
+envelope (`http_method`, `http_url`, `http_headers`, `http_body`) and
+matched with the same semantic rules.
+
+Run the HTTP demo (records against a local fake provider, shuts it down,
+then replays from the cassette alone):
+
+```bash
+python examples/record_and_replay_http_demo.py
+```
+
 ## Commands
 
 - `llm-replay scrub <input> <output> [--redact <field-name> ...]` — write a
@@ -87,8 +135,10 @@ version fails with a clear error rather than guessing.
 
 ## Honest limitations
 
-- In v0.1 you hand the recorder a callable that sends a request dictionary;
-  HTTP-level interception and a pytest fixture are planned next increments.
+- HTTP interception wraps transports with a `send_http_request` method;
+  the bundled transport uses the standard library's `urllib`. Adapters
+  for third-party HTTP clients and a pytest fixture are planned next
+  increments.
 - Scrubbing is name- and pattern-based. A secret stored under an innocent
   field name with no recognisable shape will not be caught — review
   cassettes before committing them, as you would any test fixture.

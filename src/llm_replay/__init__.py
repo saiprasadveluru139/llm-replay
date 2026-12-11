@@ -8,16 +8,28 @@ are ignored, so a replay matches the request a test actually makes today.
 """
 
 from .cassette import Cassette, RecordedInteraction
+from .http_transport import (
+    HttpTransportRequest,
+    HttpTransportResponse,
+    RecordingHttpTransport,
+    ReplayingHttpTransport,
+    UrllibHttpTransport,
+)
 from .recording import CassetteRecorder, CassetteReplayer, NoMatchingInteractionError
 from .scrubbing import scrub_value
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "Cassette",
     "RecordedInteraction",
     "CassetteRecorder",
     "CassetteReplayer",
+    "HttpTransportRequest",
+    "HttpTransportResponse",
+    "RecordingHttpTransport",
+    "ReplayingHttpTransport",
+    "UrllibHttpTransport",
     "NoMatchingInteractionError",
     "scrub_value",
     "__version__",
