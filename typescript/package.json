@@ -1,0 +1,31 @@
+{
+  "author": "Sai Prasad Veluru",
+  "description": "Record LLM API calls once into secret-scrubbed cassettes and replay them deterministically in CI \u2014 no key, no cost, no flake. TypeScript port of the Python package, sharing cassette format version 1.",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "homepage": "https://github.com/saiprasadveluru139/llm-replay",
+  "keywords": [
+    "llm",
+    "testing",
+    "vcr",
+    "cassette",
+    "replay",
+    "ci"
+  ],
+  "license": "MIT",
+  "main": "dist/src/index.js",
+  "name": "llm-replay",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saiprasadveluru139/llm-replay.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "demo": "tsc -p tsconfig.json && node dist/examples/record_and_replay_demo.js",
+    "test": "tsc -p tsconfig.json && node --test \"dist/tests/*.test.js\""
+  },
+  "types": "dist/src/index.d.ts",
+  "version": "0.4.0"
+}
