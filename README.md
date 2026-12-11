@@ -142,6 +142,17 @@ The same loaders work outside pytest, from
 `llm_replay.pytest_plugin`: `load_cassette_replayer(path)` and
 `load_replaying_http_transport(path)`.
 
+## Use it from TypeScript
+
+The `typescript/` folder holds a TypeScript port of the record/replay
+core — the scrubber, semantic matching, the cassette reader/writer, and
+`CassetteRecorder` / `CassetteReplayer` with streamed replay. It shares
+cassette format version 1 with the Python package, byte for byte: a
+cassette recorded in one language replays in the other, and both
+directions are covered by tests in this repository. It is not on npm
+yet; build it from the `typescript/` folder (`npm install`, then
+`npm run build`). See [typescript/README.md](typescript/README.md).
+
 ## Commands
 
 - `llm-replay scrub <input> <output> [--redact <field-name> ...]` — write a
@@ -162,7 +173,8 @@ version fails with a clear error rather than guessing.
 - HTTP interception wraps transports with a `send_http_request` method;
   the bundled transport uses the standard library's `urllib`. Adapters
   for third-party HTTP clients are planned next increments; the
-  TypeScript port follows the same cassette format.
+  TypeScript port (in `typescript/`) covers the dictionary-level
+  core; its HTTP transport and test-framework helpers are planned.
 - Scrubbing is name- and pattern-based. A secret stored under an innocent
   field name with no recognisable shape will not be caught — review
   cassettes before committing them, as you would any test fixture.

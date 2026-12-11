@@ -4,6 +4,38 @@ All notable changes to llm-replay are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project uses
 semantic versioning.
 
+## [0.4.0] - 2026-12-11
+
+TypeScript port: the same cassette format, a second language.
+
+### Added
+
+- A TypeScript port of the record/replay core in `typescript/`
+  (npm package name `llm-replay`, not yet published to npm): the
+  scrubber, semantic matching, the cassette reader/writer, and
+  `CassetteRecorder` / `CassetteReplayer` with streamed-response
+  replay — all following exactly the Python package's rules, with full
+  descriptive names throughout.
+- Cross-language compatibility, proven in both directions by tests:
+  the TypeScript tests replay the Python package's bundled demo
+  cassette, and a new Python test replays a cassette the TypeScript
+  port wrote (`typescript/tests/typescript_written_cassette.json`).
+  Cassette format version 1 is unchanged.
+- A runnable TypeScript demo (`npm run demo` in `typescript/`) and a
+  TypeScript CI job in the tests workflow.
+- A Python test count of 42 (one new cross-language test) and a
+  TypeScript suite of 11 tests, both green.
+
+### Known limitations
+
+- The TypeScript port covers the dictionary-level core only: HTTP
+  transport interception and test-framework helpers (Vitest/Jest) are
+  planned next increments; the Python package's HTTP transport and
+  pytest fixtures have no TypeScript counterpart yet.
+- Neither registry publication is complete: the Python package's PyPI
+  publish is still blocked on the pending trusted publisher, and the
+  TypeScript package is not on npm yet.
+
 ## [0.3.0] - 2026-12-10
 
 Pytest integration: replay a cassette from a fixture, with no wiring.
