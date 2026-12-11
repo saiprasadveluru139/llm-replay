@@ -26,6 +26,9 @@ dependencies = []
 [project.scripts]
 llm-replay = "llm_replay.command_line_interface:main"
 
+[project.entry-points."pytest11"]
+llm-replay = "llm_replay.pytest_plugin"
+
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
