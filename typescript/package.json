@@ -27,5 +27,5 @@
     "test": "tsc -p tsconfig.json && node --test \"dist/tests/*.test.js\""
   },
   "types": "dist/src/index.d.ts",
-  "version": "0.4.1"
+  "version": "1.0.0"
 }
