@@ -8,3 +8,5 @@ build/
 *.pem
 .pytest_cache/
 examples/demo_cassette.json
+
+examples/demo_http_cassette.json
