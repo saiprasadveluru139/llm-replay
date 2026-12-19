@@ -4,6 +4,16 @@ All notable changes to llm-replay are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/) and the project uses
 semantic versioning.
 
+## [1.0.1] - 2026-12-19
+
+### Changed
+
+- **PyPI package name** — the distribution is now published on PyPI as
+  `llm-cassette-replay`, because the name `llm-replay` was too similar
+  to an existing PyPI project. The GitHub repository, the `llm_replay`
+  Python package, and the `llm-replay` command are unchanged. No
+  behaviour change from 1.0.0.
+
 ## [1.0.0] - 2026-12-11
 
 First stable release. No behaviour change from 0.4.1 — this release

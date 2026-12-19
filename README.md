@@ -29,11 +29,13 @@ llm-replay is built around those three problems:
 ## Install
 
 ```bash
-pip install llm-replay
+pip install llm-cassette-replay
 ```
 
-This project is not on PyPI yet (the release workflow is in place; the
-first upload is pending). Until then, install from GitHub:
+On PyPI the package is named `llm-cassette-replay` (the name
+`llm-replay` was already taken); the GitHub repository, the
+`llm_replay` Python package, and the `llm-replay` command keep their
+original names. You can also install from GitHub:
 
 ```bash
 pip install git+https://github.com/saiprasadveluru139/llm-replay
